@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4">
+    <!-- Profile Form Section -->
+    <section class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl shadow-lg p-10 mb-10 border border-blue-100">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-extrabold text-indigo-800">👤 My Profile</h2>
+            <p class="text-gray-500 mt-2 text-sm">Manage your profile details and preferences</p>
+            <div class="h-1 w-24 bg-indigo-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data" class="space-y-8">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Profile Picture -->
+                <div class="flex flex-col items-center space-y-5">
+                    {% if user.profile.profile_picture %}
+                        <img src="{{ user.profile.profile_picture.url }}" 
+                             alt="Profile Picture" 
+                             class="w-36 h-36 rounded-full object-cover border-4 border-indigo-200 shadow-md">
+                    {% else %}
+                        <div class="w-36 h-36 rounded-full border-4 border-indigo-100 bg-indigo-50 flex items-center justify-center shadow-inner">
+                            <span class="text-indigo-400">No image</span>
+                        </div>
+                    {% endif %}
+                    
+                    <label for="id_profile_picture" class="cursor-pointer bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700 transition text-sm font-semibold shadow">
+                        Change Photo
+                    </label>
+                    {{ form.profile_picture }}
+                </div>
+                
+                <!-- User Info -->
+                <div class="md:col-span-2 space-y-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Username</label>
+                        <input type="text" value="{{ user.username }}" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-700" disabled>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-semibold">Email</label>
+                        <input type="email" value="{{ user.email }}" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-700" disabled>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bio -->
+            <div>
+                <label class="block text-gray-700 mb-2 font-semibold">Bio</label>
+                {{ form.bio }}
+            </div>
+            
+            <!-- Submit -->
+            <div class="pt-6 text-right">
+                <button type="submit" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-indigo-700 transition shadow">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </section>
+    
+    <!-- Photos Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Uploaded Photos -->
+        <div class="bg-white rounded-xl border border-gray-200 shadow-lg p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-bold text-indigo-700">📷 Your Photos</h3>
+                {% if user_photos %}
+                <span class="bg-indigo-100 text-indigo-700 text-sm font-medium px-3 py-1 rounded-full">{{ user_photos.count }}</span>
+                {% endif %}
+            </div>
+            
+            {% if user_photos %}
+                <div class="grid grid-cols-2 gap-4">
+                    {% for photo in user_photos|slice:":4" %}
+                        <a href="{% url 'photo_detail' photo.pk %}" class="group">
+                            <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="w-full h-32 object-cover rounded-lg shadow-sm group-hover:opacity-80 transition">
+                        </a>
+                    {% endfor %}
+                </div>
+                {% if user_photos.count > 4 %}
+                    <p class="mt-4 text-gray-500 text-center">+ {{ user_photos.count|add:"-4" }} more photos</p>
+                {% endif %}
+            {% else %}
+                <div class="text-center py-8">
+                    <p class="text-gray-400 mb-4">You haven't uploaded any photos yet.</p>
+                    <a href="{% url 'upload_photo' %}" class="inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                        Upload Your First Photo
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<style>
+    /* Inputs */
+    input, textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background: #fff;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+    }
+    input:focus, textarea:focus {
+        border-color: #6366f1; /* indigo */
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        outline: none;
+    }
+
+    /* Hide file input */
+    #id_profile_picture {
+        display: none;
+    }
+</style>
+{% endblock %}

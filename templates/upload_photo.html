@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-10 transition duration-500 hover:shadow-2xl">
+    
+    <!-- Header -->
+    <div class="text-center mb-8 fade-in-top">
+        <h2 class="text-3xl font-bold text-gray-900 tracking-tight"> Share Your Photo</h2>
+        <p class="text-gray-500 text-sm mt-2">Fill in the details below to upload your masterpiece</p>
+        <div class="w-20 h-1 bg-blue-500 mx-auto mt-4 rounded"></div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div class="slide-up" style="animation-delay: 100ms;">
+            <label for="id_title" class="block text-sm font-semibold text-gray-700 mb-2">Photo Title</label>
+            <div class="relative">
+                <span class="absolute left-3 top-3 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m-6-8h6m2 4a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </span>
+                {{ form.title }}
+            </div>
+            {% if form.title.errors %}
+            <p class="text-red-500 text-xs mt-1">{{ form.title.errors }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Description -->
+        <div class="slide-up" style="animation-delay: 150ms;">
+            <label for="id_description" class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+            <p class="text-red-500 text-xs mt-1">{{ form.description.errors }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Image Upload -->
+        <div class="slide-up" style="animation-delay: 200ms;">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Choose an Image</label>
+            <label for="id_image" 
+                   class="flex flex-col items-center justify-center w-full h-40 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 cursor-pointer transition">
+                <svg class="w-12 h-12 mb-2 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                </svg>
+                <span class="text-sm text-gray-600 font-medium">Click to browse</span>
+                <span class="text-xs text-gray-400">or drag & drop here</span>
+                {{ form.image }}
+            </label>
+            {% if form.image.errors %}
+            <p class="text-red-500 text-xs mt-1">{{ form.image.errors }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Tags -->
+        <div class="slide-up" style="animation-delay: 300ms;">
+            <label for="id_tags" class="block text-sm font-semibold text-gray-700 mb-2">Tags</label>
+            <div class="relative">
+                <span class="absolute left-3 top-3 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4z" />
+                    </svg>
+                </span>
+                {{ form.tags }}
+            </div>
+            <p class="text-xs text-gray-400 mt-1">Separate tags with commas (e.g. nature, travel, sunset)</p>
+            {% if form.tags.errors %}
+            <p class="text-red-500 text-xs mt-1">{{ form.tags.errors }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Submit -->
+        <div class="slide-up" style="animation-delay: 400ms;">
+            <button type="submit" 
+                class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold tracking-wide 
+                       hover:bg-blue-500 transition transform hover:scale-[1.02] active:scale-[0.98] shadow-md">
+                 Submit Photo
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Animations */
+    @keyframes fade-top {
+        from { opacity: 0; transform: translateY(-25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slide-up {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-top { animation: fade-top 0.6s ease forwards; }
+    .slide-up { opacity: 0; animation: slide-up 0.6s ease forwards; }
+
+    /* Inputs */
+    input, textarea, select {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        background-color: #fff;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37,99,235,0.3);
+    }
+
+    /* Hide default file input */
+    #id_image { display: none; }
+</style>
+
+{% endblock %}
